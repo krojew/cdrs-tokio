@@ -17,6 +17,12 @@ jobs:
         image: cassandra
         ports:
           - 9042:9042
+        # Cassandra needs about a minute before it accepts CQL clients; steps wait until cqlsh can connect
+        options: >-
+          --health-cmd "cqlsh -e 'describe keyspaces'"
+          --health-interval 10s
+          --health-timeout 10s
+          --health-retries 20
     steps:
       - uses: actions/checkout@v2
       - name: Install minimal toolchain with clippy and rustfmt
