@@ -25,7 +25,7 @@ derivative.workspace = true
 derive_more.workspace = true
 itertools.workspace = true
 num-bigint = "0.5.0"
-lz4_flex = "0.14.0"
+lz4_flex = "1.0.0"
 snap = "1.1.0"
 thiserror.workspace = true
 time = { version = "0.3.29", features = ["macros"] }
