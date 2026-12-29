@@ -6,7 +6,7 @@ use crate::frame::{
     ENVELOPE_HEADER_LEN, FRAME_TRAILER_LENGTH, MAX_FRAME_SIZE, PAYLOAD_SIZE_LIMIT,
     UNCOMPRESSED_FRAME_HEADER_LENGTH,
 };
-use lz4_flex::decompress;
+use lz4_flex::block::decompress;
 use std::convert::TryInto;
 use std::io;
 
@@ -561,7 +561,7 @@ mod tests {
     #[test]
     fn lz4_decoder_rejects_uncompressed_length_mismatch() {
         let envelope = make_envelope(1, 0xAA, 100);
-        let compressed = lz4_flex::compress(&envelope);
+        let compressed = lz4_flex::block::compress(&envelope);
 
         let declared_length = envelope.len() + 50;
         let mut wire = make_lz4_frame(&compressed, declared_length, true);

@@ -213,7 +213,7 @@ impl Compression {
         let len = bytes.len() as i32;
         result[..4].copy_from_slice(&len.to_be_bytes());
 
-        let compressed_len = lz4_flex::compress_into(bytes, &mut result[4..])
+        let compressed_len = lz4_flex::block::compress_into(bytes, &mut result[4..])
             .map_err(|error| CompressionError::Lz4(io::Error::other(error)))?;
 
         result.truncate(4 + compressed_len);
@@ -271,7 +271,7 @@ impl Compression {
             )));
         }
 
-        let decompressed = lz4_flex::decompress(compressed, uncompressed_size)
+        let decompressed = lz4_flex::block::decompress(compressed, uncompressed_size)
             .map_err(|error| CompressionError::Lz4(io::Error::other(error)))?;
 
         if decompressed.len() != uncompressed_size {
