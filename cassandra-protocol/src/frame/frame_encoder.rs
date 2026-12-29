@@ -3,8 +3,7 @@ use crate::frame::{
     COMPRESSED_FRAME_HEADER_LENGTH, FRAME_TRAILER_LENGTH, PAYLOAD_SIZE_LIMIT,
     UNCOMPRESSED_FRAME_HEADER_LENGTH,
 };
-use lz4_flex::block::get_maximum_output_size;
-use lz4_flex::{compress, compress_into};
+use lz4_flex::block::{compress, compress_into, get_maximum_output_size};
 
 #[inline]
 fn put3b(buffer: &mut [u8], value: i32) {
